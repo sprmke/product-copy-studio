@@ -24,6 +24,7 @@
     "test:watch": "vitest",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
+    "capture:screenshots": "CAPTURE=1 playwright test --config=playwright.screenshots.config.ts",
     "eval:live": "bun tests/evals/live.ts",
     "check:ai-gateway": "bun scripts/check-ai-gateway.ts",
     "check": "bun run type-check && bun run lint && bun run format:check && bun run check:ai-gateway && bun run test:coverage && bun run build"

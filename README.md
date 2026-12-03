@@ -1,10 +1,39 @@
+<p align="center">
+  <img src="./docs/brand/logo-mark.png" alt="Copydesk" width="88" />
+</p>
+
 # Product copy studio
 
-Generates e-commerce product copy with an LLM and only accepts copy it can verify against the product data.
+**Generates e-commerce product copy with an LLM, and only accepts copy it can verify against the product data.**
 
 For each product in `data/products.json` it writes an SEO title (≤ 60 characters) and a description (80–150 words) in the brand voice, runs every draft through validation, feeds rejection reasons back to the model for up to two repairs, and writes `output/results.json` with the copy, an **accepted** or **rejected** status, and the reasons. A small web UI ("Copydesk") keeps the batch on the left (progress, who needs a person, and the one next action: write, then download) and the selected product on the right. Each product leads with a plain-language verdict and what to do next, a short try timeline when the AI repaired itself, proof marks on offending words, and product facts behind a disclosure. Each accepted field copies from an icon button beside its label, with a toast as feedback. Light and dark follow the system, with a toggle in the header.
 
 It runs with no API key (a scripted mock provider) or against Claude (`LLM_PROVIDER=anthropic`).
+
+<p align="center">
+  <img src="./docs/screenshots/copydesk-hero.png" alt="Copydesk showing accepted copy beside the batch, with one product that needs a person" width="900" />
+</p>
+
+<p align="center">
+  <a href="#screenshots">Screenshots</a> ·
+  <a href="#setup-and-run">Setup and run</a> ·
+  <a href="#what-happens-to-the-five-products">The five products</a> ·
+  <a href="#how-it-is-structured-and-why">Architecture</a> ·
+  <a href="#keeping-ai-output-accurate-and-safe">Safety</a> ·
+  <a href="#testing">Testing</a>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Bun-1.3-000?style=flat-square&logo=bun" alt="Bun 1.3" />
+  <img src="https://img.shields.io/badge/TypeScript-6-3178c6?style=flat-square&logo=typescript" alt="TypeScript 6" />
+  <img src="https://img.shields.io/badge/React-19-61dafb?style=flat-square&logo=react" alt="React 19" />
+  <img src="https://img.shields.io/badge/Tailwind-4-38bdf8?style=flat-square&logo=tailwindcss" alt="Tailwind 4" />
+  <img src="https://img.shields.io/badge/Hono-4-E36002?style=flat-square" alt="Hono 4" />
+  <img src="https://img.shields.io/badge/zod-4-3E67B1?style=flat-square" alt="zod 4" />
+  <img src="https://img.shields.io/badge/Claude-Anthropic-D97757?style=flat-square&logo=anthropic" alt="Claude by Anthropic" />
+  <img src="https://img.shields.io/badge/Playwright-2EAD33?style=flat-square&logo=playwright" alt="Playwright" />
+  <img src="https://img.shields.io/badge/Vitest-5-6E9F18?style=flat-square&logo=vitest" alt="Vitest 5" />
+</p>
 
 ---
 
@@ -76,6 +105,35 @@ Example of a rejected result (abridged):
 ```
 
 Every result also carries the input findings, title and word counts, and every draft with every check, so the file explains itself.
+
+## Screenshots
+
+Captured from the local review UI with the mock provider, desktop at 1440 × 950 and phone at 390 × 844. `bun run capture:screenshots` regenerates them; see [`docs/screenshots`](docs/screenshots/README.md).
+
+| The batch, accepted copy, and one product that needs a person | A rejected product, with the reasons and every try |
+| :-----------------------------------------------------------: | :------------------------------------------------: |
+|         ![Copydesk showing an accepted product][hero]         |  ![A rejected product with its reasons][rejected]  |
+
+| An earlier try, with the offending words marked | Product facts, with the injected sentence removed |
+| :---------------------------------------------: | :-----------------------------------------------: |
+|      ![Proof marks on a failed try][proof]      | ![Product facts and the removed injection][facts] |
+
+| Before anything is written  |           Dark mode            |
+| :-------------------------: | :----------------------------: |
+| ![Empty review desk][empty] | ![Copydesk in dark mode][dark] |
+
+|           Phone: the batch           |                Phone: one product                |
+| :----------------------------------: | :----------------------------------------------: |
+| ![Copydesk on a phone][mobile-batch] | ![A rejected product on a phone][mobile-product] |
+
+[hero]: ./docs/screenshots/copydesk-hero.png
+[rejected]: ./docs/screenshots/copydesk-rejected.png
+[proof]: ./docs/screenshots/copydesk-proof-marks.png
+[facts]: ./docs/screenshots/copydesk-facts.png
+[empty]: ./docs/screenshots/copydesk-empty.png
+[dark]: ./docs/screenshots/copydesk-dark.png
+[mobile-batch]: ./docs/screenshots/copydesk-mobile-batch.png
+[mobile-product]: ./docs/screenshots/copydesk-mobile-product.png
 
 ## How it is structured, and why
 
