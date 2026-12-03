@@ -1,0 +1,7 @@
+---
+description: Review UI in web/
+globs: web/**
+alwaysApply: false
+---
+
+Follow `DESIGN.md`. Use the tokens in `web/src/styles.css` (no raw hex in components). Status is always icon plus word, never colour alone. Check 375 px and 1280 px in light and dark. Run `bun run test:e2e` (includes axe) after UI changes. UI copy: sentence case, plain verbs, no em dashes.

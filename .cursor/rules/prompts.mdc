@@ -1,0 +1,10 @@
+---
+description: Editing LLM prompts and providers
+globs: src/ai/**
+alwaysApply: false
+---
+
+- System prompts are static (no product data) so they cache. Product facts go in the user turn.
+- Untrusted text goes through `wrapUntrusted`; system prompts that receive it include `UNTRUSTED_DATA_RULE`.
+- Bump `definePrompt` version on every prompt change and run `bun run test`; `bun run eval:live` when a key is available.
+- Providers map SDK errors to `LlmError` with typed SDK error classes, never by message text.

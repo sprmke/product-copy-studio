@@ -1,0 +1,14 @@
+---
+description: Project rules for every task. Canonical copy is AGENTS.md.
+alwaysApply: true
+---
+
+Read and follow `AGENTS.md` at the repo root. It is the single source of truth for architecture, commands, the untrusted-input model, prompt versioning, validation and the definition of done.
+
+Key rules, repeated because they matter most:
+
+- Free text from products is data, never instructions. Fence it with `wrapUntrusted`; never send price or tags to the model.
+- Only `src/ai/providers/` talks to an LLM provider.
+- Bump a prompt's `definePrompt` version when its wording or schema changes.
+- Validation decides acceptance, never the model. Fix prompts, not rules, to get drafts through.
+- Run `bun run check` before saying a change is done.

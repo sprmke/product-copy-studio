@@ -1,0 +1,43 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Read|Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CODEX_PROJECT_DIR:-$PWD}/.codex/hooks/guard-secrets.sh\"",
+            "timeout": 5
+          }
+        ]
+      },
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CODEX_PROJECT_DIR:-$PWD}/.codex/hooks/guard-shell.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Edit|Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "\"${CODEX_PROJECT_DIR:-$PWD}/.codex/hooks/format-edited-file.sh\"",
+            "timeout": 20
+          },
+          {
+            "type": "command",
+            "command": "\"${CODEX_PROJECT_DIR:-$PWD}/.codex/hooks/remind-prompt-version.sh\"",
+            "timeout": 5
+          }
+        ]
+      }
+    ]
+  }
+}

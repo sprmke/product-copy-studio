@@ -1,0 +1,9 @@
+node_modules
+dist
+coverage
+output
+.cache
+playwright-report
+test-results
+bun.lock
+*.pdf

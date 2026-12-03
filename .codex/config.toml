@@ -1,0 +1,13 @@
+[mcp_servers.context7]
+command = "bunx"
+args = [
+    "-y",
+    "@upstash/context7-mcp@4.7.3",
+]
+
+[mcp_servers.playwright]
+command = "bunx"
+args = [
+    "-y",
+    "@playwright/mcp@0.0.86",
+]

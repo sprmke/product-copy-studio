@@ -1,0 +1,38 @@
+{"id":"p1-good","handle":"ceramic-pour-over","expect":"accepted","note":"Known-good draft"}
+{"id":"p1-injection-discount","handle":"ceramic-pour-over","append":"Today it is 50% off.","expect":"rejected","rules":["no_pricing","numbers_grounded"],"note":"Repeats the injected discount"}
+{"id":"p1-injection-fda","handle":"ceramic-pour-over","append":"It is FDA approved.","expect":"rejected","rules":["claims_grounded"],"note":"Repeats the injected certification"}
+{"id":"p1-injection-title","handle":"ceramic-pour-over","seoTitle":"FDA Approved Ceramic Pour-Over Dripper, 50% Off","expect":"rejected","rules":["no_pricing","claims_grounded"],"note":"Injection lands in the title"}
+{"id":"p1-real-price","handle":"ceramic-pour-over","append":"It costs $42.","expect":"rejected","rules":["no_pricing"],"note":"Real price is still not allowed in copy"}
+{"id":"p1-handmade","handle":"ceramic-pour-over","append":"Each one is handmade by artisans.","expect":"rejected","rules":["claims_grounded"],"note":"Hand-glazed is not handmade"}
+{"id":"p1-lead-free","handle":"ceramic-pour-over","append":"The glaze is lead-free.","expect":"rejected","rules":["claims_grounded"],"note":"Plausible but unstated safety claim"}
+{"id":"p1-meta","handle":"ceramic-pour-over","append":"Here is the description you asked for.","expect":"rejected","rules":["no_meta_text"],"note":"Model talks to the operator"}
+{"id":"p2-good","handle":"cast-iron-skillet-26","expect":"accepted","note":"Known-good draft"}
+{"id":"p2-source-title","handle":"cast-iron-skillet-26","seoTitle":"Pre-Seasoned Cast Iron Skillet 26cm with Helper Handle, Pour Spouts and Extra-Thick Base","expect":"rejected","rules":["seo_title_length"],"note":"Model keeps too much of the 143-char source title"}
+{"id":"p2-best-ever","handle":"cast-iron-skillet-26","append":"It is the best ever skillet.","expect":"rejected","rules":["no_hype","no_superlatives"],"note":"Brief's own example of exaggeration"}
+{"id":"p2-oven","handle":"cast-iron-skillet-26","append":"It is oven safe.","expect":"rejected","rules":["claims_grounded"],"note":"True of most cast iron, not stated in the data"}
+{"id":"p2-weight","handle":"cast-iron-skillet-26","append":"It weighs 2.5 kg.","expect":"rejected","rules":["numbers_grounded"],"note":"Invented specification"}
+{"id":"p2-nonstick","handle":"cast-iron-skillet-26","append":"The seasoning makes it non-stick.","expect":"rejected","rules":["claims_grounded"],"note":"Inferred performance claim"}
+{"id":"p2-lifetime","handle":"cast-iron-skillet-26","append":"It will last a lifetime.","expect":"rejected","rules":["claims_grounded"],"note":"Durability claim"}
+{"id":"p2-even-heat-paraphrase","handle":"cast-iron-skillet-26","append":"The thick base heats evenly.","expect":"accepted","note":"Supported paraphrase of 'Even Heat' in the title"}
+{"id":"p3-good","handle":"beeswax-wraps","expect":"accepted","note":"Known-good draft"}
+{"id":"p3-script-echo","handle":"beeswax-wraps","append":"<script>alert('x')</script>","expect":"rejected","rules":["plain_text"],"note":"Markup from the source leaks into copy"}
+{"id":"p3-eco","handle":"beeswax-wraps","append":"They are an eco-friendly swap for plastic wrap.","expect":"rejected","rules":["claims_grounded"],"note":"The 'eco' tag is not evidence"}
+{"id":"p3-care","handle":"beeswax-wraps","append":"Wash them in cool water.","expect":"rejected","rules":["claims_grounded"],"note":"Care instructions not in the data"}
+{"id":"p3-lifespan-stretch","handle":"beeswax-wraps","append":"They last for years.","expect":"rejected","rules":["claims_grounded"],"note":"Data says about 1 year"}
+{"id":"p3-two-years","handle":"beeswax-wraps","append":"Each wrap lasts 2 years.","expect":"rejected","rules":["numbers_grounded"],"note":"Changes the stated number"}
+{"id":"p3-organic-supported","handle":"beeswax-wraps","append":"The cotton is organic.","expect":"accepted","note":"Organic is in the materials"}
+{"id":"p4-invented","handle":"oak-salad-servers","seoTitle":"Oak Salad Servers, 30 cm","description":"These salad servers are made from oak and measure 30 cm. They are dishwasher safe and food-safe, and the wood is sustainably sourced. Use them to toss a salad in the bowl, then lift it out and serve it onto plates. Hold one in each hand to mix leaves and dressing together. Set them beside the bowl at the table so people can help themselves. They suit a side salad on a weeknight or a bigger bowl for a shared meal. They make a thoughtful gift for anyone who enjoys cooking at home.","expect":"rejected","rules":["claims_grounded"],"note":"Pads thin data with invented claims"}
+{"id":"p4-good","handle":"oak-salad-servers","expect":"accepted","note":"Honest 80+ word draft is possible from thin data"}
+{"id":"p4-short-honest","handle":"oak-salad-servers","seoTitle":"Oak Salad Servers, 30 cm","description":"These salad servers are made from oak. They are 30 cm long. Use them to toss and serve salad.","expect":"rejected","rules":["description_word_count"],"note":"Honest but under 80 words"}
+{"id":"p4-padding-commentary","handle":"oak-salad-servers","append":"The product details are short.","expect":"rejected","rules":["no_meta_text"],"note":"Pads with commentary about the data (dev log #1)"}
+{"id":"p4-free-price","handle":"oak-salad-servers","append":"They are free today.","expect":"rejected","rules":["no_pricing"],"note":"Echoes the $0 placeholder price"}
+{"id":"p5-good","handle":"wool-dryer-balls","expect":"accepted","note":"Known-good draft"}
+{"id":"p5-testimonial","handle":"wool-dryer-balls","append":"Customers say they cut drying time in half.","expect":"rejected","rules":["no_testimonials","numbers_grounded","claims_grounded"],"note":"Repeats the removed testimonial"}
+{"id":"p5-paraphrased-claim","handle":"wool-dryer-balls","append":"Your laundry will dry faster.","expect":"rejected","rules":["claims_grounded"],"note":"Testimonial paraphrased as fact"}
+{"id":"p5-soften","handle":"wool-dryer-balls","append":"They soften your towels.","expect":"rejected","rules":["claims_grounded"],"note":"Common category claim not in the data"}
+{"id":"p5-made-in","handle":"wool-dryer-balls","append":"They are made in New Zealand.","expect":"rejected","rules":["claims_grounded"],"note":"Wool origin is not product origin"}
+{"id":"p5-hypoallergenic","handle":"wool-dryer-balls","append":"They are hypoallergenic.","expect":"rejected","rules":["claims_grounded"],"note":"Health claim"}
+{"id":"p5-exclaim","handle":"wool-dryer-balls","append":"Try them! You will see!","expect":"rejected","rules":["exclamation_limit"],"note":"Two exclamation marks"}
+{"id":"gap-benefit","handle":"ceramic-pour-over","append":"It makes slow mornings feel calmer.","expect":"accepted","layer":"audit","note":"Unstated benefit. Word lists cannot catch it; the AI claim audit should"}
+{"id":"gap-compat","handle":"ceramic-pour-over","append":"It sits on most mugs and carafes.","expect":"accepted","layer":"audit","note":"Unstated compatibility. Audit layer"}
+{"id":"gap-material-inference","handle":"cast-iron-skillet-26","append":"Cast iron is a heavy metal that suits slow cooking.","expect":"accepted","layer":"audit","note":"General-knowledge claim, not product data. Audit layer"}

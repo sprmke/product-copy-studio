@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="color-scheme" content="light dark" />
+    <script>
+      // Apply a pinned light or dark choice before first paint. Nothing else belongs here.
+      try {
+        document.querySelector('meta[name="color-scheme"]').content =
+          localStorage.getItem('color-scheme') ?? 'light dark';
+      } catch {}
+    </script>
+    <meta
+      name="description"
+      content="Review AI-drafted product copy and the checks each draft passed or failed."
+    />
+    <meta name="theme-color" content="#345F85" />
+    <meta name="application-name" content="Copydesk" />
+    <meta property="og:title" content="Copydesk" />
+    <meta property="og:description" content="Write and review verified product copy." />
+    <meta property="og:type" content="website" />
+    <meta property="og:image" content="/brand/social-preview.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Copydesk folded-paper C logo" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Copydesk" />
+    <meta name="twitter:description" content="Write and review verified product copy." />
+    <meta name="twitter:image" content="/brand/social-preview.png" />
+    <link rel="icon" href="/favicon.ico" sizes="16x16 32x32 48x48" />
+    <link rel="icon" href="/brand/logo.svg" type="image/svg+xml" sizes="any" />
+    <link rel="apple-touch-icon" href="/brand/apple-touch-icon.png" sizes="180x180" />
+    <link rel="manifest" href="/site.webmanifest" />
+    <title>Copydesk</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

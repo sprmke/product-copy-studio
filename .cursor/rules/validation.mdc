@@ -1,0 +1,7 @@
+---
+description: Changing validation rules, the lexicon, input screening or the eval
+globs: src/validation/**,src/input/**,src/domain/lexicon.ts,tests/evals/**
+alwaysApply: false
+---
+
+Follow `.claude/skills/validation-rules/SKILL.md`. Red first: add a case to `tests/evals/redteam.jsonl` that fails, then change the rule. Every baseline must pass on its own. Keep precision at 100% (no honest copy rejected). Limits come from `COPY_POLICY` only.
